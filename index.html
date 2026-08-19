@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏔️ Chinh Phục Đỉnh Núi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#4DB8E8;--orange:#F4A460;--yellow:#FFD93D;--green:#6BCB77;
+  --purple:#A78BFA;--pink:#FF6B9D;--sky:#7DD3FC;--red:#F87171;
+  --brown:#6B4226;--cream:#FFF8DC;--bg:#E8F5E9;
+  --shadow:0 4px 0 rgba(0,0,0,.15);
+  --radius:30px;
+}
+html,body{height:100%;font-family:'Quicksand','Baloo 2',sans-serif;background:var(--bg);color:var(--brown)}
+body{background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236BCB77' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v2h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v2h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");overflow-x:hidden}
+
+/* ===== UTILITIES ===== */
+.hidden{display:none!important}
+.btn{border:none;cursor:pointer;font-family:inherit;border-radius:var(--radius);transition:all .15s;font-weight:700;position:relative}
+.btn:hover{transform:translateY(-3px);box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(0);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.btn-blue{background:linear-gradient(180deg,#5CC4F0,#4DB8E8);color:#fff;box-shadow:var(--shadow),inset 0 2px 0 rgba(255,255,255,.3)}
+.btn-orange{background:linear-gradient(180deg,#F7B87B,#F4A460);color:#fff;box-shadow:var(--shadow),inset 0 2px 0 rgba(255,255,255,.3)}
+.btn-yellow{background:linear-gradient(180deg,#FFE066,#FFD93D);color:#7D5000;box-shadow:var(--shadow),inset 0 2px 0 rgba(255,255,255,.3)}
+.btn-green{background:linear-gradient(180deg,#8AD49A,#6BCB77);color:#fff;box-shadow:var(--shadow),inset 0 2px 0 rgba(255,255,255,.3)}
+.btn-purple{background:linear-gradient(180deg,#B89FF5,#A78BFA);color:#fff;box-shadow:var(--shadow),inset 0 2px 0 rgba(255,255,255,.3)}
+.btn-pink{background:linear-gradient(180deg,#FF8BB8,#FF6B9D);color:#fff;box-shadow:var(--shadow),inset 0 2px 0 rgba(255,255,255,.3)}
+.btn-danger{background:linear-gradient(180deg,#FA8888,#F87171);color:#fff;box-shadow:var(--shadow),inset 0 2px 0 rgba(255,255,255,.3)}
+.btn-sm{padding:6px 14px;font-size:12px;border-radius:20px}
+.btn-lg{padding:16px 32px;font-size:18px;border-radius:35px}
+
+input,select,textarea{font-family:'Quicksand',sans-serif;font-size:15px;border:3px solid #B8D4E8;border-radius:20px;padding:12px 18px;width:100%;outline:none;transition:all .2s;background:#fff;color:var(--brown)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(77,184,232,.2)}
+label{font-weight:700;font-size:14px;color:var(--brown);margin-bottom:6px;display:block}
+
+/* ===== PAGE SYSTEM ===== */
+.page{display:none;min-height:100vh;padding:20px;max-width:900px;margin:0 auto;padding-bottom:100px}
+.page.active{display:block}
+.page-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.back-btn{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#FFE066,#FFD93D);border:3px solid var(--brown);cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);transition:all .15s;flex-shrink:0}
+.back-btn:hover{transform:scale(1.1)}
+.page-title{font-family:'Baloo 2',sans-serif;font-size:28px;color:var(--brown);text-shadow:2px 2px 0 rgba(255,255,255,.5)}
+
+/* ===== CARD STYLES ===== */
+.card{background:#fff;border-radius:25px;padding:24px;margin-bottom:20px;border:3px solid #E8F5E9;box-shadow:0 8px 0 rgba(0,0,0,.08)}
+.card h3{font-family:'Baloo 2',sans-serif;font-size:22px;color:var(--brown);margin-bottom:16px}
+
+/* ===== DASHBOARD ===== */
+#page-dashboard{text-align:center;padding-top:20px}
+.mascot-cloud{width:120px;height:120px;margin:0 auto 16px;background:linear-gradient(135deg,#87CEEB,#B0E0E6);border-radius:50%;border:4px solid var(--brown);display:flex;align-items:center;justify-content:center;font-size:60px;box-shadow:0 8px 0 rgba(0,0,0,.1);animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.dashboard-title{font-family:'Baloo 2',sans-serif;font-size:clamp(32px,6vw,48px);color:var(--brown);margin-bottom:8px;text-shadow:3px 3px 0 rgba(255,255,255,.8)}
+.dashboard-subtitle{font-size:18px;color:#8B7355;margin-bottom:32px;font-weight:600}
+
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:600px;margin:0 auto 20px}
+.dash-btn{border:none;cursor:pointer;padding:24px 20px;border-radius:var(--radius);font-family:'Baloo 2',sans-serif;font-size:20px;color:#fff;box-shadow:var(--shadow);transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;overflow:hidden}
+.dash-btn::before{content:'';position:absolute;top:0;left:0;right:0;height:40%;background:rgba(255,255,255,.15);border-radius:var(--radius) var(--radius) 0 0}
+.dash-btn:hover{transform:translateY(-4px);box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.dash-btn .icon{font-size:36px;z-index:1}
+.dash-btn span{z-index:1}
+.dash-btn.blue{background:linear-gradient(180deg,#5CC4F0,#4DB8E8)}
+.dash-btn.orange{background:linear-gradient(180deg,#F7B87B,#F4A460)}
+.dash-btn.yellow{background:linear-gradient(180deg,#FFE066,#FFD93D);color:#7D5000}
+.dash-btn.teal{background:linear-gradient(180deg,#7DD3FC,#4BB8F5)}
+.dash-btn.green{background:linear-gradient(180deg,#8AD49A,#6BCB77);grid-column:1/-1;max-width:500px;margin:0 auto;width:100%;padding:20px 40px}
+.dash-btn.green .icon{font-size:40px}
+
+/* ===== CLASS LIST ===== */
+.class-item{display:flex;align-items:center;gap:14px;padding:16px 20px;background:linear-gradient(135deg,#FFF8DC,#FFFACD);border-radius:20px;margin-bottom:12px;border:3px solid #E8D5A8;cursor:pointer;transition:all .15s}
+.class-item:hover{transform:translateX(8px);border-color:var(--blue)}
+.class-icon{font-size:36px}
+.class-info{flex:1}
+.class-name{font-family:'Baloo 2',sans-serif;font-size:20px;color:var(--brown)}
+.class-count{font-size:14px;color:#8B7355;font-weight:600}
+.class-actions{display:flex;gap:8px}
+
+/* ===== STUDENT LIST ===== */
+.student-row{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#F0FFF0;border-radius:16px;margin-bottom:8px;border:2px solid #C8E6C9;transition:all .15s}
+.student-row:hover{transform:scale(1.02);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.student-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple));display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.student-num{width:32px;height:32px;border-radius:50%;background:var(--yellow);color:var(--brown);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;border:2px solid var(--brown)}
+.student-name{flex:1;font-weight:700;font-size:16px;color:var(--brown)}
+.student-code{padding:4px 12px;border-radius:12px;background:#fff;border:2px solid var(--blue);font-weight:700;font-size:13px;color:var(--blue)}
+
+/* ===== QUESTION CARD ===== */
+.question-card{background:linear-gradient(135deg,#FFF8DC,#FFFACD);border-radius:20px;padding:18px;margin-bottom:12px;border:3px solid #E8D5A8;position:relative}
+.question-card::before{content:'❓';position:absolute;top:-10px;left:16px;font-size:24px;background:#fff;padding:0 8px;border-radius:50%}
+.q-text{font-weight:700;font-size:16px;color:var(--brown);margin-bottom:10px;margin-top:8px}
+.q-meta{font-size:13px;color:#8B7355;margin-bottom:8px}
+.q-options{display:flex;gap:8px;flex-wrap:wrap}
+.q-opt{padding:6px 14px;border-radius:12px;font-size:14px;font-weight:700;background:#fff;border:2px solid #E8D5A8}
+.q-opt.correct{background:#95E1A2;border-color:#6BCB77;color:#fff}
+
+/* ===== TOPIC TABS ===== */
+.topic-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.topic-tab{padding:8px 20px;border-radius:20px;border:3px solid #E8E8E8;background:#fff;font-weight:700;font-size:14px;cursor:pointer;transition:all .15s;color:var(--brown)}
+.topic-tab:hover{border-color:var(--blue);color:var(--blue)}
+.topic-tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ===== QR GRID ===== */
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.qr-card{background:#fff;border:3px dashed #C8E6C9;border-radius:20px;padding:12px;text-align:center;cursor:pointer;transition:all .15s}
+.qr-card:hover{border-color:var(--blue);background:#F0FFF8;transform:scale(1.05)}
+.qr-card.selected{border-style:solid;border-color:var(--blue);background:#E8FFF5}
+.qr-card canvas,.qr-card img{width:110px;height:110px}
+.qr-label{font-family:'Baloo 2',sans-serif;font-size:24px;font-weight:800;margin-top:8px;color:var(--brown)}
+.qr-side{font-size:12px;color:#8B7355;font-weight:600}
+.qr-student-name{font-size:13px;font-weight:700;color:var(--brown);margin-top:4px}
+
+/* ===== SCANNER ===== */
+.scanner-container{max-width:500px;margin:0 auto;text-align:center}
+#scanner-reader{border-radius:20px;overflow:hidden;margin-bottom:16px;border:4px solid var(--blue);background:#000}
+.scan-result-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,#F0FFF0,#E8F5E9);border-radius:16px;margin-bottom:8px;border:2px solid #C8E6C9;animation:slideIn .3s}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+.sr-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--blue));display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #fff}
+.sr-info{flex:1;text-align:left}
+.sr-name{font-weight:800;font-size:15px;color:var(--brown)}
+.sr-answer{font-size:13px;color:#8B7355}
+.sr-badge{padding:4px 14px;border-radius:12px;font-weight:800;font-size:16px;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.sr-badge.A{background:var(--pink)}.sr-badge.B{background:var(--blue)}
+.sr-badge.C{background:var(--yellow);color:#7D5000}.sr-badge.D{background:var(--purple)}
+
+/* ===== GAME PAGE ===== */
+#page-game{background:linear-gradient(180deg,#1a1a2e 0%,#16213e 40%,#0f3460 100%);min-height:100vh;padding:0;color:#fff}
+.game-topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;background:rgba(0,0,0,.4);font-size:15px;border-bottom:3px solid rgba(255,255,255,.1)}
+.game-topbar .gt-left,.game-topbar .gt-right{display:flex;align-items:center;gap:18px}
+.gt-label{color:rgba(255,255,255,.6)}
+.gt-value{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;color:var(--yellow)}
+#countdown-timer{font-size:40px;font-weight:800;color:var(--yellow);font-variant-numeric:tabular-nums}
+.countdown-warning{color:var(--red)!important;animation:pulse .5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+.mountain-area{position:relative;height:calc(100vh - 130px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:30px;overflow:hidden}
+.mountain-bg{position:absolute;bottom:0;width:100%;opacity:.25;font-size:200px;text-align:center;line-height:1}
+.game-question-area{z-index:2;text-align:center;padding:24px 32px;max-width:850px;width:100%}
+.game-question-num{font-size:16px;color:rgba(255,255,255,.5);margin-bottom:6px}
+.game-question-text{font-family:'Baloo 2',sans-serif;font-size:clamp(24px,4.5vw,42px);color:#fff;margin-bottom:28px;line-height:1.4;text-shadow:2px 2px 4px rgba(0,0,0,.3)}
+.answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:700px;margin:0 auto}
+.answer-box{position:relative;padding:24px 28px;border-radius:20px;font-size:22px;font-weight:700;cursor:pointer;transition:all .2s;border:4px solid transparent;text-align:left;display:flex;align-items:center;gap:14px}
+.answer-box::before{content:'';position:absolute;top:0;left:0;right:0;height:45%;background:rgba(255,255,255,.12);border-radius:16px 16px 0 0}
+.answer-box .ans-letter{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;z-index:1}
+.answer-box span:last-child{z-index:1}
+.answer-box.opt-a{background:linear-gradient(180deg,rgba(255,107,157,.8),rgba(255,107,157,.5));border-color:rgba(255,107,157,.9)}
+.answer-box.opt-b{background:linear-gradient(180deg,rgba(78,205,196,.8),rgba(78,205,196,.5));border-color:rgba(78,205,196,.9)}
+.answer-box.opt-c{background:linear-gradient(180deg,rgba(255,230,109,.8),rgba(255,230,109,.5));border-color:rgba(255,230,109,.9);color:#5D4E00}
+.answer-box.opt-d{background:linear-gradient(180deg,rgba(167,139,250,.8),rgba(167,139,250,.5));border-color:rgba(167,139,250,.9)}
+.answer-box:hover{transform:scale(1.04)}
+.answer-box.disabled{opacity:.25;pointer-events:none}
+.answer-box.correct-reveal{background:linear-gradient(180deg,#00B894,#55EFC4)!important;border-color:#00B894!important;animation:correctFlash .5s 3}
+.answer-box.wrong-reveal{background:linear-gradient(180deg,#E85555,#F87171)!important;border-color:#E85555!important}
+@keyframes correctFlash{0%,100%{box-shadow:0 0 0 rgba(0,184,148,0)}50%{box-shadow:0 0 40px rgba(0,184,148,.9)}}
+
+.player-track{z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:750px;padding:12px 24px}
+.player-chip{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:24px;background:rgba(255,255,255,.15);font-size:13px;font-weight:700;border:2px solid rgba(255,255,255,.2);transition:all .5s}
+.player-chip .chip-emoji{font-size:18px}
+.player-chip.at-stage{background:rgba(255,230,109,.35);border-color:rgba(255,230,109,.6)}
+.game-controls{z-index:2;display:flex;gap:12px;justify-content:center;padding:12px 24px;flex-wrap:wrap}
+
+/* ===== START SCREEN ===== */
+.start-screen{text-align:center;padding:50px 24px}
+.start-screen h1{font-family:'Baloo 2',sans-serif;font-size:clamp(32px,6vw,52px);margin-bottom:10px}
+.start-screen .subtitle{color:rgba(255,255,255,.6);margin-bottom:32px;font-size:18px}
+.rules-box{background:rgba(255,255,255,.1);border-radius:24px;padding:24px 32px;text-align:left;max-width:520px;margin:0 auto 32px;border:2px solid rgba(255,255,255,.2)}
+.rules-box h3{font-family:'Baloo 2',sans-serif;margin-bottom:14px;color:var(--yellow);font-size:22px}
+.rules-box ul{list-style:none;padding:0}
+.rules-box li{padding:6px 0;font-size:16px;color:rgba(255,255,255,.85)}
+.rules-box li::before{content:"⭐ ";color:var(--yellow)}
+
+/* ===== PODIUM / RESULTS ===== */
+.podium-area{text-align:center;padding:40px 20px}
+.podium-3d{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:32px 0;height:240px}
+.podium-step{width:130px;border-radius:20px 20px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18px;font-weight:800;color:#fff;border:3px solid rgba(255,255,255,.2)}
+.podium-step.first{height:190px;background:linear-gradient(180deg,#FFE66D,#F5D040);font-size:20px}
+.podium-step.second{height:140px;background:linear-gradient(180deg,#E0E0E0,#BDBDBD);font-size:17px}
+.podium-step.third{height:100px;background:linear-gradient(180deg,#CD7F32,#A0522D);font-size:15px}
+.podium-step .podium-emoji{font-size:40px;margin-bottom:6px}
+.leaderboard-table{width:100%;max-width:650px;margin:24px auto;border-collapse:separate;border-spacing:0 8px}
+.leaderboard-table th{background:rgba(255,255,255,.15);padding:12px;font-size:14px;color:rgba(255,255,255,.7);border-radius:12px 12px 0 0}
+.leaderboard-table td{padding:12px;font-size:15px;background:rgba(255,255,255,.08);border-radius:0 0 12px 12px}
+.leaderboard-table tr td:first-child{border-radius:12px 0 0 12px}
+.leaderboard-table tr td:last-child{border-radius:0 12px 12px 0}
+
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.modal{background:#fff;border-radius:30px;padding:32px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;position:relative;border:4px solid var(--yellow);animation:modalIn .3s}
+@keyframes modalIn{from{opacity:0;transform:scale(.85) rotate(-3deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.modal h3{font-family:'Baloo 2',sans-serif;margin-bottom:20px;color:var(--brown);font-size:24px}
+.modal-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:3px solid var(--brown);background:var(--yellow);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.modal-close:hover{background:var(--orange);color:#fff}
+.form-row{display:flex;gap:12px;margin-bottom:12px}
+.form-row>div{flex:1}
+.modal-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:20px}
+textarea{border-radius:16px;resize:vertical}
+
+/* ===== TOAST ===== */
+.toast-container{position:fixed;top:24px;right:24px;z-index:200;display:flex;flex-direction:column;gap:10px}
+.toast{padding:14px 24px;border-radius:16px;color:#fff;font-weight:700;font-size:15px;animation:toastIn .3s;border:3px solid rgba(255,255,255,.3);box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.toast.success{background:linear-gradient(135deg,#55EFC4,#00B894)}.toast.error{background:linear-gradient(135deg,#FD79A8,#E85555)}.toast.info{background:linear-gradient(135deg,#74B9FF,#0984E3)}
+@keyframes toastIn{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+
+/* ===== HISTORY ===== */
+.history-row{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,#F0FFF0,#E8F5E9);border-radius:14px;margin-bottom:8px;border:2px solid #C8E6C9;font-size:14px}
+.history-row .hr-date{color:#8B7355;min-width:90px;font-weight:600}
+.history-row .hr-class{font-weight:800;color:var(--blue);min-width:90px}
+.history-row .hr-topic{color:#8B7355;flex:1}
+.history-row .hr-score{font-weight:800;color:var(--green);font-size:16px}
+
+/* ===== FOOTER ===== */
+.app-footer{text-align:center;padding:24px;font-size:13px;color:#8B7355;border-top:3px dashed #C8E6C9;margin-top:40px}
+.app-footer .copyright{font-weight:700;color:var(--brown);font-size:14px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:640px){
+  .dashboard-grid{grid-template-columns:1fr}
+  .dash-btn.green{grid-column:1/-1;max-width:100%}
+  .answer-grid{grid-template-columns:1fr;gap:12px}
+  .answer-box{padding:18px 20px;font-size:18px}
+  .podium-step{width:100px}
+  .podium-step.first{height:150px}.podium-step.second{height:110px}.podium-step.third{height:80px}
+  .page-title{font-size:22px}
+}
+@media(min-width:1024px){
+  .page{padding:28px 48px 100px}
+}
+.scanner-hint{display:none;background:#FFF3CD;padding:10px;border-radius:12px;font-size:13px;margin-bottom:12px;text-align:center;border:2px solid #FFEAA7}
+@media(orientation:landscape){.scanner-hint{display:block}}
+@media print{
+  body{background:#fff!important}
+  .no-print{display:none!important}
+  .qr-card{break-inside:avoid;border:2px solid #000;border-radius:12px}
+  .page{padding:0!important;min-height:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ==================== DASHBOARD ==================== -->
+<div id="page-dashboard" class="page active">
+  <div class="mascot-cloud" style="position:relative;width:120px;height:120px;margin:0 auto 16px">
+    <svg viewBox="0 0 120 120" width="120" height="120" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))">
+      <circle cx="60" cy="60" r="55" fill="#87CEEB" stroke="#6B4226" stroke-width="4"/>
+      <circle cx="38" cy="45" r="12" fill="#8B4513"/>
+      <circle cx="82" cy="45" r="12" fill="#8B4513"/>
+      <ellipse cx="60" cy="70" rx="25" ry="20" fill="#D2B48C"/>
+      <circle cx="50" cy="60" r="4" fill="#333"/>
+      <circle cx="70" cy="60" r="4" fill="#333"/>
+      <ellipse cx="60" cy="72" rx="8" ry="5" fill="#333"/>
+      <path d="M52 78 Q60 85 68 78" stroke="#333" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+  <h1 class="dashboard-title">Chinh Phục Đỉnh Núi! 🏔️</h1>
+  <p class="dashboard-subtitle">🌟Chào các con, hôm nay chúng ta khám phá kiến thức gì nào? 🌟</p>
+
+  <div class="dashboard-grid">
+    <button class="dash-btn blue" onclick="navigateTo('page-classes')">
+      <span class="icon">👨‍👩‍👧‍👦</span>
+      <span>Quản Lý Lớp</span>
+    </button>
+    <button class="dash-btn orange" onclick="navigateTo('page-questions')">
+      <span class="icon">📚</span>
+      <span>Quản Lý Câu Hỏi</span>
+    </button>
+    <button class="dash-btn yellow" onclick="navigateTo('page-qrprint')">
+      <span class="icon">🖨️</span>
+      <span>In Thẻ Học Sinh</span>
+    </button>
+    <button class="dash-btn teal" onclick="navigateTo('page-scanner')">
+      <span class="icon">📷</span>
+      <span>Quét Đáp Án</span>
+    </button>
+    <button class="dash-btn green" onclick="startGameSetup()">
+      <span class="icon">▶️</span>
+      <span>Bắt Đầu Trò Chơi Trên Máy Chiếu!</span>
+    </button>
+  </div>
+
+  <footer class="app-footer">
+    <p class="copyright">🌟 ỨNG DỤNG THUỘC VỀ 🌟<br>👩‍🏫 GV: Hoàng Thị Kiên — 🏫 Trường TH & THCS Quỳnh Diễn 🌟</p>
+  </footer>
+</div>
+
+<!-- ==================== CLASS MANAGEMENT ==================== -->
+<div id="page-classes" class="page">
+  <div class="page-header">
+    <button class="back-btn no-print" onclick="navigateTo('page-dashboard')">⬅️</button>
+    <h2 class="page-title">🏫 Quản Lý Lớp Học</h2>
+  </div>
+
+  <div class="card no-print">
+    <h3>➕ Thêm Lớp Học Mới</h3>
+    <div class="form-row">
+      <div><label>Tên lớp</label><input id="newClassInput" placeholder="VD: Lớp 3A"></div>
+      <div style="display:flex;align-items:flex-end">
+        <button class="btn btn-green" onclick="addClass()">Thêm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="classList"></div>
+
+  <footer class="app-footer">
+    <p class="copyright">🌟 ỨNG DỤNG THUỘC VỀ 🌟<br>👩‍🏫 GV: Hoàng Thị Kiên — 🏫 Trường TH & THCS Quỳnh Diễn 🌟</p>
+  </footer>
+</div>
+
+<!-- ==================== STUDENTS ==================== -->
+<div id="page-students" class="page">
+  <div class="page-header">
+    <button class="back-btn no-print" onclick="navigateTo('page-classes')">⬅️</button>
+    <h2 class="page-title" id="studentsClassTitle">👦 Quản Lý Học Sinh</h2>
+  </div>
+
+  <div class="card no-print">
+    <h3>➕ Thêm Học Sinh</h3>
+    <div class="form-row">
+      <div><label>Họ và tên</label><input id="newStuName" placeholder="Tên học sinh"></div>
+      <div><label>Mã số thẻ QR</label><input id="newStuCode" placeholder="VD: 01"></div>
+    </div>
+    <button class="btn btn-green" onclick="addStudent()" style="margin-top:10px">➕ Thêm học sinh</button>
+  </div>
+
+  <div class="card no-print">
+    <h3>📋 Nhập danh sách hàng loạt</h3>
+    <textarea id="bulkImport" rows="3" placeholder="Nhập tên các em, mỗi em một dòng..."></textarea>
+    <button class="btn btn-yellow" onclick="bulkImportStudents()" style="margin-top:10px">📥 Nhập hàng loạt</button>
+  </div>
+
+  <div id="studentList"></div>
+
+  <footer class="app-footer">
+    <p class="copyright">🌟 ỨNG DỤNG THUỘC VỀ 🌟<br>👩‍🏫 GV: Hoàng Thị Kiên — 🏫 Trường TH & THCS Quỳnh Diễn 🌟</p>
+  </footer>
+</div>
+
+<!-- ==================== QUESTIONS ==================== -->
+<div id="page-questions" class="page">
+  <div class="page-header">
+    <button class="back-btn no-print" onclick="navigateTo('page-dashboard')">⬅️</button>
+    <h2 class="page-title">❓ Ngân Hàng Câu Hỏi</h2>
+  </div>
+
+  <div class="card no-print">
+    <button class="btn btn-green" onclick="openQuestionModal()">➕ Thêm Câu Hỏi Mới</button>
+    <button class="btn btn-purple" onclick="openImportModal()" style="margin-left:10px">📥 Import JSON</button>
+  </div>
+
+  <div class="topic-tabs no-print" id="topicTabs"></div>
+  <div id="questionList"></div>
+
+  <footer class="app-footer">
+    <p class="copyright">🌟 ỨNG DỤNG THUỘC VỀ 🌟<br>👩‍🏫 GV: Hoàng Thị Kiên — 🏫 Trường TH & THCS Quỳnh Diễn 🌟</p>
+  </footer>
+</div>
+
+<!-- ==================== QUESTION MODAL ==================== -->
+<div id="questionModal" class="modal-overlay hidden">
+  <div class="modal">
+    <button class="modal-close" onclick="closeQuestionModal()">✕</button>
+    <h3 id="qModalTitle">➕ Thêm Câu Hỏi</h3>
+    <div><label>Nội dung câu hỏi</label><textarea id="qContent" rows="3" placeholder="Nhập câu hỏi..."></textarea></div>
+    <div class="form-row" style="margin-top:12px">
+      <div><label>Chủ đề / Bài học</label><input id="qTopic" placeholder="VD: Bài 5 - Phân số"></div>
+      <div>
+        <label>Độ khó</label>
+        <select id="qDifficulty">
+          <option value="easy">🟢 Dễ (Câu 1-5)</option>
+          <option value="medium">🟡 Vừa (Câu 6-10)</option>
+          <option value="hard">🔴 Khó (Câu 11-15)</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <label>Đáp án A</label><input id="qOptA" placeholder="Đáp án A">
+    </div>
+    <div style="margin-top:8px"><label>Đáp án B</label><input id="qOptB" placeholder="Đáp án B"></div>
+    <div style="margin-top:8px"><label>Đáp án C</label><input id="qOptC" placeholder="Đáp án C"></div>
+    <div style="margin-top:8px"><label>Đáp án D</label><input id="qOptD" placeholder="Đáp án D"></div>
+    <div class="form-row" style="margin-top:12px">
+      <div>
+        <label>Đáp án đúng</label>
+        <select id="qCorrect">
+          <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
+        </select>
+      </div>
+      <div><label>Thời gian (giây)</label><input id="qTime" type="number" value="30" min="10" max="120"></div>
+    </div>
+    <input type="hidden" id="qEditId" value="">
+    <div class="modal-actions">
+      <button class="btn" style="background:#eee;color:var(--brown)" onclick="closeQuestionModal()">Hủy</button>
+      <button class="btn btn-green" onclick="saveQuestion()">💾 Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== IMPORT MODAL ==================== -->
+<div id="importModal" class="modal-overlay hidden">
+  <div class="modal">
+    <button class="modal-close" onclick="closeImportModal()">✕</button>
+    <h3>📥 Import Câu Hỏi (JSON)</h3>
+    <p style="font-size:14px;color:#8B7355;margin-bottom:14px">Dán danh sách câu hỏi theo định dạng JSON:</p>
+    <textarea id="importJson" rows="10" placeholder='[{"question":"...","options":["A","B","C","D"],"correctAnswer":0,"difficulty":"easy","topic":"..."}]' style="font-family:monospace;font-size:13px"></textarea>
+    <div class="modal-actions">
+      <button class="btn" style="background:#eee;color:var(--brown)" onclick="closeImportModal()">Hủy</button>
+      <button class="btn btn-purple" onclick="processImport()">📥 Nhập</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== QR PRINT ==================== -->
+<div id="page-qrprint" class="page">
+  <div class="page-header">
+    <button class="back-btn no-print" onclick="navigateTo('page-dashboard')">⬅️</button>
+    <h2 class="page-title">🖨️ In Thẻ Học Sinh</h2>
+  </div>
+
+  <div class="card no-print">
+    <div class="form-row">
+      <div><label>Chọn lớp</label><select id="qrPrintClassSelect" onchange="renderQRPrint()"></select></div>
+      <div style="display:flex;align-items:flex-end">
+        <button class="btn btn-green" onclick="renderQRPrint()">🔄 Tạo thẻ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="qr-info no-print" style="text-align:center;margin-bottom:16px;font-size:14px;color:#8B7355">
+    🖨️ Bấm vào thẻ để chọn in riêng, hoặc in toàn bộ trang (Ctrl+P). Mỗi học sinh có 4 thẻ cho 4 cạnh A/B/C/D.
+  </div>
+
+  <div id="qrGrid" class="qr-grid"></div>
+
+  <footer class="app-footer">
+    <p class="copyright">🌟 ỨNG DỤNG THUỘC VỀ 🌟<br>👩‍🏫 GV: Hoàng Thị Kiên — 🏫 Trường TH & THCS Quỳnh Diễn 🌟</p>
+  </footer>
+</div>
+
+<!-- ==================== SCANNER ==================== -->
+<div id="page-scanner" class="page">
+  <div class="page-header">
+    <button class="back-btn no-print" onclick="navigateTo('page-dashboard');stopScanner()">⬅️</button>
+    <h2 class="page-title">📷 Quét Đáp Án</h2>
+  </div>
+
+  <div class="scanner-container">
+    <div class="scanner-hint">⚠️ Hướng dẫn: Xoay điện thoại theo chiều dọc để quét QR dễ hơn nhé!</div>
+    <div id="scanner-reader"></div>
+    <div class="no-print" style="margin-bottom:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-green btn-lg" id="scanStartBtn" onclick="startScanner()">▶️ Mở Camera</button>
+      <button class="btn btn-danger btn-lg hidden" id="scanStopBtn" onclick="stopScanner()">⏹️ Dừng</button>
+      <button class="btn btn-yellow" onclick="clearScanResults()">🗑️ Xóa kết quả</button>
+    </div>
+    <div class="card">
+      <h3>📋 Kết Quả Quét (<span id="scanCount">0</span>)</h3>
+      <div class="scan-result-list" id="scanResultList">
+        <p style="color:#8B7355;font-size:14px;text-align:center">Chưa có học sinh nào trả lời... 🎯</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p class="copyright">🌟 ỨNG DỤNG THUỘC VỀ 🌟<br>👩‍🏫 GV: Hoàng Thị Kiên — 🏫 Trường TH & THCS Quỳnh Diễn 🌟</p>
+  </footer>
+</div>
+
+<!-- ==================== GAME SETUP ==================== -->
+<div id="page-game-setup" class="page">
+  <div class="page-header">
+    <button class="back-btn no-print" onclick="navigateTo('page-dashboard')">⬅️</button>
+    <h2 class="page-title">🎮 Thiết Lập Trò Chơi</h2>
+  </div>
+
+  <div class="card">
+    <h3>📋 Thiết lập trận đấu</h3>
+    <div class="form-row">
+      <div><label>Chọn lớp</label><select id="gameClassSelect"></select></div>
+      <div><label>Số câu hỏi</label>
+        <input id="gameQCount" type="number" value="3" min="3" max="20" style="width:100%;padding:10px 14px;border:2px solid #B8E6CC;border-radius:14px;font-size:15px;background:#F0FFF4;color:#3D5A3D;outline:none;transition:border .2s" onfocus="this.style.borderColor='#7BC8A2'" onblur="this.style.borderColor='#B8E6CC'">
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:12px">
+      <div><label>Chọn chủ đề</label><select id="gameTopicSelect"><option value="all">Tất cả câu hỏi</option></select></div>
+      <div><label>Thời gian/câu (giây)</label><input id="gameTimer" type="number" value="30" min="10" max="120"></div>
+    </div>
+    <div style="margin-top:18px;text-align:center">
+      <button class="btn btn-green btn-lg" onclick="launchGame()">🚀 Khởi Động Trò Chơi!</button>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p class="copyright">🌟 ỨNG DỤNG THUỘC VỀ 🌟<br>👩‍🏫 GV: Hoàng Thị Kiên — 🏫 Trường TH & THCS Quỳnh Diễn 🌟</p>
+  </footer>
+</div>
+
+<!-- ==================== GAME (PROJECTOR) ==================== -->
+<div id="page-game" class="page">
+  <div class="game-topbar">
+    <div class="gt-left">
+      <span class="gt-label">Lớp:</span><span class="gt-value" id="gClass">-</span>
+      <span class="gt-label">Câu:</span><span class="gt-value" id="gQNum">1/15</span>
+      <span class="gt-label">Đợt:</span><span class="gt-value" id="gStage">1</span>
+    </div>
+    <div class="gt-right">
+      <span class="gt-label">⏱️ Thời gian:</span>
+      <span id="countdown-timer">30</span>
+      <button class="btn btn-danger btn-sm no-print" onclick="endGame()" style="margin-left:12px">⏹️ Kết Thúc</button>
+    </div>
+  </div>
+
+  <div class="mountain-area">
+    <div class="mountain-bg">🏔️🌲🏔️🌲🏔️</div>
+    <div class="player-track" id="playerTrack"></div>
+    <div class="game-question-area">
+      <div class="game-question-num" id="gQMeta">Câu hỏi 1 / 15</div>
+      <div class="game-question-text" id="gQText">Đang tải câu hỏi...</div>
+      <div class="answer-grid" id="gAnswerGrid">
+        <div class="answer-box opt-a" onclick="revealAnswer(0)">
+          <span class="ans-letter">A</span>
+          <span id="gOptA">-</span>
+        </div>
+        <div class="answer-box opt-b" onclick="revealAnswer(1)">
+          <span class="ans-letter">B</span>
+          <span id="gOptB">-</span>
+        </div>
+        <div class="answer-box opt-c" onclick="revealAnswer(2)">
+          <span class="ans-letter">C</span>
+          <span id="gOptC">-</span>
+        </div>
+        <div class="answer-box opt-d" onclick="revealAnswer(3)">
+          <span class="ans-letter">D</span>
+          <span id="gOptD">-</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-controls no-print">
+    <button class="btn btn-green btn-lg" id="nextQBtn" onclick="nextQuestion()" disabled>Câu Tiếp ➡️</button>
+    <button class="btn btn-yellow" onclick="showResults()">🏆 Xem Kết Quả</button>
+  </div>
+
+  <footer class="app-footer" style="background:rgba(0,0,0,.3)">
+    <p class="copyright" style="color:rgba(255,255,255,.5)">🌟 ỨNG DỤNG THUỘC VỀ 🌟<br>👩‍🏫 GV: Hoàng Thị Kiên — 🏫 Trường TH & THCS Quỳnh Diễn 🌟</p>
+  </footer>
+</div>
+
+<!-- ==================== RESULTS ==================== -->
+<div id="page-results" class="page" style="background:linear-gradient(180deg,#1a1a2e,#16213e)">
+  <div class="page-header">
+    <button class="back-btn" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)" onclick="navigateTo('page-game')">⬅️</button>
+    <h2 class="page-title" style="color:#fff">🏆 Kết Quả Trò Chơi</h2>
+  </div>
+
+  <div class="podium-area">
+    <h2 style="font-family:'Baloo 2',sans-serif;color:var(--yellow);font-size:30px">🎉 Vinh Danh Các Nhà Chinh Phục! 🎉</h2>
+    <div class="podium-3d" id="podium3d"></div>
+    <table class="leaderboard-table" id="leaderboardTable"></table>
+    <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-green btn-lg" onclick="navigateTo('page-game-setup')">🔄 Chơi Lần Sau</button>
+      <button class="btn btn-yellow" onclick="navigateTo('page-dashboard')" style="color:var(--brown)">🏠 Về Trang Chủ</button>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p class="copyright">🌟 ỨNG DỤNG THUỘC VỀ 🌟<br>👩‍🏫 GV: Hoàng Thị Kiên — 🏫 Trường TH & THCS Quỳnh Diễn 🌟</p>
+  </footer>
+</div>
+
+<!-- CONFETTI -->
+<canvas id="confettiCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999" class="hidden"></canvas>
+
+<script>
+// ============================================================
+// DATA LAYER
+// ============================================================
+const DB = {
+  get(key, def=[]) { try { return JSON.parse(localStorage.getItem('cpdn_'+key)) || def } catch(e){ return def } },
+  set(key, val) { localStorage.setItem('cpdn_'+key, JSON.stringify(val)) },
+  getClass(id) { return this.get('classes').find(c=>c.id===id) },
+  getStudents(clsId) { return this.get('students').filter(s=>s.classId===clsId) },
+  getQuestions(topic) { let qs=this.get('questions'); if(topic&&topic!=='all') qs=qs.filter(q=>q.topic===topic); return qs; },
+};
+
+let currentClassId = null;
+let scanResults = [];
+let game = null;
+let html5QrCode = null;
+let countdownInterval = null;
+let questionRevealed = false;
+
+const AVATARS = ['🐶','🐱','🐼','🦊','🦁','🐸','🐵','🐧','🦄','🐰','🐻','🐯','🐨','🐮','🐷','🐔','🦋','🐝','🐢','🦎'];
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function navigateTo(pageId) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo(0,0);
+  if(pageId==='page-classes') renderClasses();
+  if(pageId==='page-questions') renderQuestions();
+  if(pageId==='page-qrprint') initQRPrint();
+  if(pageId==='page-game-setup') initGameSetup();
+  // if(pageId==='page-dashboard') renderHistoryPreview();
+}
+
+function toast(msg, type='success') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast '+type;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(()=>t.remove(), 3000);
+}
+
+// ============================================================
+// CLASS MANAGEMENT
+// ============================================================
+function addClass() {
+  const input = document.getElementById('newClassInput');
+  const name = input.value.trim();
+  if(!name) { toast('Vui lòng nhập tên lớp!','error'); return; }
+  const classes = DB.get('classes');
+  const id = 'cls_'+Date.now();
+  classes.push({id, name, createdAt: new Date().toISOString()});
+  DB.set('classes', classes);
+  input.value = '';
+  toast('Đã thêm lớp '+name+' ✅');
+  renderClasses();
+}
+
+function deleteClass(id) {
+  if(!confirm('Bạn có chắc muốn xóa lớp này? Tất cả học sinh và kết quả sẽ bị xóa!')) return;
+  let classes = DB.get('classes');
+  classes = classes.filter(c=>c.id!==id);
+  DB.set('classes', classes);
+  let students = DB.get('students').filter(s=>s.classId!==id);
+  DB.set('students', students);
+  let results = DB.get('results').filter(r=>r.classId!==id);
+  DB.set('results', results);
+  toast('Đã xóa lớp','info');
+  renderClasses();
+}
+
+function renderClasses() {
+  const classes = DB.get('classes');
+  const container = document.getElementById('classList');
+  if(!classes.length) {
+    container.innerHTML='<div class="card" style="text-align:center;color:#8B7355"><p>Chưa có lớp nào. Hãy thêm lớp mới phía trên! 🏫</p></div>';
+    return;
+  }
+  container.innerHTML = classes.map(c=>{
+    const count = DB.get('students').filter(s=>s.classId===c.id).length;
+    return `<div class="class-item">
+      <div class="class-icon">🏫</div>
+      <div class="class-info">
+        <div class="class-name">${c.name}</div>
+        <div class="class-count">${count} học sinh</div>
+      </div>
+      <div class="class-actions no-print">
+        <button class="btn btn-green btn-sm" onclick="openStudents('${c.id}')">👦 HS</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteClass('${c.id}')">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// STUDENT MANAGEMENT
+// ============================================================
+function openStudents(clsId) {
+  currentClassId = clsId;
+  const cls = DB.getClass(clsId);
+  document.getElementById('studentsClassTitle').textContent = '👦 '+cls.name;
+  renderStudents();
+  navigateTo('page-students');
+}
+
+function addStudent() {
+  const name = document.getElementById('newStuName').value.trim();
+  const code = document.getElementById('newStuCode').value.trim();
+  if(!name||!code) { toast('Vui lòng nhập đầy đủ tên và mã số!','error'); return; }
+  const students = DB.get('students');
+  if(students.some(s=>s.code===code && s.classId===currentClassId)) { toast('Mã số này đã tồn tại!','error'); return; }
+  students.push({id:'stu_'+Date.now()+Math.random().toString(36).substr(2,4), name, code, classId:currentClassId, avatar:AVATARS[Math.floor(Math.random()*AVATARS.length)], createdAt:new Date().toISOString()});
+  DB.set('students', students);
+  document.getElementById('newStuName').value='';
+  document.getElementById('newStuCode').value='';
+  toast('Đã thêm '+name+' ✅');
+  renderStudents();
+}
+
+function bulkImportStudents() {
+  const text = document.getElementById('bulkImport').value.trim();
+  if(!text) { toast('Vui lòng nhập tên học sinh!','error'); return; }
+  const lines = text.split('\n').map(l=>l.trim()).filter(l=>l);
+  const students = DB.get('students');
+  let added = 0;
+  lines.forEach((name,i)=>{
+    const code = String(i+1).padStart(2,'0');
+    if(!students.some(s=>s.name===name && s.classId===currentClassId)) {
+      students.push({id:'stu_'+Date.now()+Math.random().toString(36).substr(2,4), name, code, classId:currentClassId, avatar:AVATARS[Math.floor(Math.random()*AVATARS.length)], createdAt:new Date().toISOString()});
+      added++;
+    }
+  });
+  DB.set('students', students);
+  document.getElementById('bulkImport').value='';
+  toast('Đã thêm '+added+' học sinh! ✅');
+  renderStudents();
+}
+
+function deleteStudent(stuId) {
+  let students = DB.get('students');
+  students = students.filter(s=>s.id!==stuId);
+  DB.set('students', students);
+  toast('Đã xóa học sinh','info');
+  renderStudents();
+}
+
+function renderStudents() {
+  const students = DB.getStudents(currentClassId);
+  const container = document.getElementById('studentList');
+  if(!students.length) {
+    container.innerHTML='<div class="card" style="text-align:center;color:#8B7355"><p>Chưa có học sinh nào. Hãy thêm học sinh phía trên! 👦</p></div>';
+    return;
+  }
+  container.innerHTML = students.map((s,i)=>`
+    <div class="student-row">
+      <div class="student-num">${i+1}</div>
+      <div class="student-avatar">${s.avatar}</div>
+      <div class="student-name">${s.name}</div>
+      <div class="student-code">Mã: ${s.code}</div>
+      <button class="btn btn-danger btn-sm no-print" onclick="deleteStudent('${s.id}')" style="margin-left:4px">🗑️</button>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// QUESTION BANK
+// ============================================================
+let currentTopicFilter = 'all';
+
+function renderQuestions() {
+  const topics = [...new Set(DB.get('questions').map(q=>q.topic).filter(Boolean))];
+  const tabs = document.getElementById('topicTabs');
+  tabs.innerHTML = `<div class="topic-tab ${currentTopicFilter==='all'?'active':''}" onclick="filterTopic('all')">Tất cả</div>` +
+    topics.map(t=>`<div class="topic-tab ${currentTopicFilter===t?'active':''}" onclick="filterTopic('${t.replace(/'/g,"\\'")}')">${t}</div>`).join('');
+
+  const qs = DB.getQuestions(currentTopicFilter);
+  const container = document.getElementById('questionList');
+  if(!qs.length) {
+    container.innerHTML='<div class="card" style="text-align:center;color:#8B7355"><p>Chưa có câu hỏi nào. Hãy thêm câu hỏi mới! ❓</p></div>';
+    return;
+  }
+  container.innerHTML = qs.map((q,i)=>{
+    const diffLabel = {easy:'🟢 Dễ',medium:'🟡 Vừa',hard:'🔴 Khó'}[q.difficulty]||q.difficulty;
+    const opts = ['A','B','C','D'];
+    return `<div class="question-card">
+      <div style="display:flex;justify-content:space-between;align-items:start">
+        <div class="q-text">${i+1}. ${q.question}</div>
+        <div class="no-print" style="display:flex;gap:6px">
+          <button class="btn btn-green btn-sm" onclick="editQuestion(${q.id})">✏️</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteQuestion(${q.id})">🗑️</button>
+        </div>
+      </div>
+      <div class="q-meta">${diffLabel} ${q.topic?'• '+q.topic:''} • ⏱️ ${q.time||30}s</div>
+      <div class="q-options">
+        ${q.options.map((o,j)=>`<div class="q-opt ${j===q.correctAnswer?'correct':''}">${opts[j]}. ${o}${j===q.correctAnswer?' ✓':''}</div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterTopic(topic) {
+  currentTopicFilter = topic;
+  renderQuestions();
+}
+
+function openQuestionModal(id=null) {
+  document.getElementById('qModalTitle').textContent = id?'✏️ Chỉnh Sửa':'➕ Thêm Câu Hỏi Mới';
+  document.getElementById('qEditId').value = id||'';
+  if(id) {
+    const q = DB.get('questions').find(q=>q.id===id);
+    if(q) {
+      document.getElementById('qContent').value=q.question;
+      document.getElementById('qTopic').value=q.topic||'';
+      document.getElementById('qDifficulty').value=q.difficulty||'easy';
+      document.getElementById('qOptA').value=q.options[0]||'';
+      document.getElementById('qOptB').value=q.options[1]||'';
+      document.getElementById('qOptC').value=q.options[2]||'';
+      document.getElementById('qOptD').value=q.options[3]||'';
+      document.getElementById('qCorrect').value=q.correctAnswer;
+      document.getElementById('qTime').value=q.time||30;
+    }
+  } else {
+    ['qContent','qTopic','qOptA','qOptB','qOptC','qOptD'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('qDifficulty').value='easy';
+    document.getElementById('qCorrect').value='0';
+    document.getElementById('qTime').value='30';
+  }
+  document.getElementById('questionModal').classList.remove('hidden');
+}
+function closeQuestionModal() { document.getElementById('questionModal').classList.add('hidden'); }
+
+function saveQuestion() {
+  const editId = document.getElementById('qEditId').value;
+  const question = document.getElementById('qContent').value.trim();
+  const topic = document.getElementById('qTopic').value.trim();
+  const difficulty = document.getElementById('qDifficulty').value;
+  const options = [
+    document.getElementById('qOptA').value.trim(),
+    document.getElementById('qOptB').value.trim(),
+    document.getElementById('qOptC').value.trim(),
+    document.getElementById('qOptD').value.trim()
+  ].filter(o=>o);
+  const correctAnswer = parseInt(document.getElementById('qCorrect').value);
+  const time = parseInt(document.getElementById('qTime').value)||30;
+
+  if(!question||options.length<4) { toast('Vui lòng điền đầy đủ câu hỏi và 4 đáp án!','error'); return; }
+
+  const questions = DB.get('questions');
+  if(editId) {
+    const idx = questions.findIndex(q=>q.id===parseInt(editId));
+    if(idx>=0) questions[idx] = {...questions[idx], question, topic, difficulty, options, correctAnswer, time};
+  } else {
+    questions.push({id:Date.now(), question, topic, difficulty, options, correctAnswer, time, createdAt:new Date().toISOString()});
+  }
+  DB.set('questions', questions);
+  closeQuestionModal();
+  toast(editId?'Đã cập nhật câu hỏi ✅':'Đã thêm câu hỏi mới ✅');
+  renderQuestions();
+}
+
+function editQuestion(id) { openQuestionModal(id); }
+function deleteQuestion(id) {
+  if(!confirm('Bạn có chắc muốn xóa câu hỏi này?')) return;
+  let questions = DB.get('questions');
+  questions = questions.filter(q=>q.id!==id);
+  DB.set('questions', questions);
+  toast('Đã xóa câu hỏi','info');
+  renderQuestions();
+}
+
+function openImportModal() { document.getElementById('importModal').classList.remove('hidden'); document.getElementById('importJson').value=''; }
+function closeImportModal() { document.getElementById('importModal').classList.add('hidden'); }
+
+function processImport() {
+  const text = document.getElementById('importJson').value.trim();
+  if(!text) { toast('Vui lòng dán nội dung JSON!','error'); return; }
+  try {
+    const data = JSON.parse(text);
+    if(!Array.isArray(data)) throw new Error('Phải là mảng');
+    const questions = DB.get('questions');
+    let added = 0;
+    data.forEach(item=>{
+      if(item.question && item.options && item.options.length>=4 && item.correctAnswer!==undefined) {
+        questions.push({id:Date.now()+Math.random()*1000|0, question:item.question, options:item.options.slice(0,4), correctAnswer:item.correctAnswer, difficulty:item.difficulty||'easy', topic:item.topic||'Không phân loại', time:item.time||30, createdAt:new Date().toISOString()});
+        added++;
+      }
+    });
+    DB.set('questions', questions);
+    closeImportModal();
+    toast('Đã import '+added+' câu hỏi! ✅');
+    renderQuestions();
+  } catch(e) {
+    toast('Lỗi format JSON: '+e.message,'error');
+  }
+}
+
+// ============================================================
+// QR CODE PRINTING
+// ============================================================
+function initQRPrint() {
+  const selects = document.getElementById('qrPrintClassSelect');
+  const classes = DB.get('classes');
+  selects.innerHTML = classes.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  if(classes.length) renderQRPrint();
+}
+
+function renderQRPrint() {
+  const clsId = document.getElementById('qrPrintClassSelect').value;
+  if(!clsId) { toast('Vui lòng chọn lớp!','error'); return; }
+  const students = DB.getStudents(clsId);
+  const grid = document.getElementById('qrGrid');
+
+  if(!students.length) {
+    grid.innerHTML='<div class="card" style="text-align:center;color:#8B7355"><p>Lớp này chưa có học sinh nào.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = students.map(s=>{
+    const sides = ['A','B','C','D'];
+    return `<div style="grid-column:1/-1;margin-bottom:10px;font-weight:800;font-size:17px;color:var(--brown);display:flex;align-items:center;gap:8px"><span style="font-size:24px">${s.avatar}</span> ${s.name} (Mã: ${s.code})</div>` +
+      sides.map(side=>`
+        <div class="qr-card" onclick="this.classList.toggle('selected')">
+          <div id="qr-${s.code}-${side}" style="width:110px;height:110px;display:flex;align-items:center;justify-content:center;margin:0 auto"></div>
+          <div class="qr-label">${side}</div>
+          <div class="qr-side">${s.name} — Cạnh ${side}</div>
+        </div>
+      `).join('');
+  }).join('');
+
+  requestAnimationFrame(()=>{
+    students.forEach(s=>{
+      ['A','B','C','D'].forEach(side=>{
+        const el = document.getElementById(`qr-${s.code}-${side}`);
+        if(el) {
+          new QRCode(el, {text:`${s.code}:${side}`, width:100, height:100, colorDark:"#2D3436", colorLight:"#FFFFFF", correctLevel:QRCode.CorrectLevel.H});
+        }
+      });
+    });
+  });
+}
+
+// ============================================================
+// SCANNER
+// ============================================================
+function startScanner() {
+  const reader = document.getElementById('scanner-reader');
+  reader.innerHTML = '';
+  if(typeof Html5Qrcode === 'undefined') { toast('Thư viện quét QR chưa tải!','error'); return; }
+  html5QrCode = new Html5Qrcode("scanner-reader");
+  html5QrCode.start({facingMode:"environment"}, {fps:10, qrbox:{width:250, height:250}}, (decodedText, decodedResult)=>{
+    handleScanResult(decodedText);
+  }, ()=>{}).then(()=>{
+    document.getElementById('scanStartBtn').classList.add('hidden');
+    document.getElementById('scanStopBtn').classList.remove('hidden');
+  }).catch(err=>toast('Không mở được camera: '+err,'error'));
+}
+
+function stopScanner() {
+  if(html5QrCode) {
+    html5QrCode.stop().then(()=>{
+      document.getElementById('scanStartBtn').classList.remove('hidden');
+      document.getElementById('scanStopBtn').classList.add('hidden');
+    }).catch(()=>{});
+    html5QrCode = null;
+  }
+}
+
+function handleScanResult(text) {
+  const parts = text.split(':');
+  if(parts.length!==2) return;
+  const [code, side] = parts;
+  const students = DB.get('students');
+  const student = students.find(s=>s.code===code.trim());
+  if(!student) { toast('Không tìm thấy học sinh có mã '+code,'error'); return; }
+  if(!['A','B','C','D'].includes(side.toUpperCase())) { toast('Thẻ không hợp lệ (cần đọc cạnh A/B/C/D)','error'); return; }
+
+  const exists = scanResults.find(r=>r.studentId===student.id);
+  if(exists) { exists.answer=side.toUpperCase(); exists.timestamp=new Date().toISOString(); }
+  else {
+    scanResults.push({studentId:student.id, studentName:student.name, avatar:student.avatar, answer:side.toUpperCase(), timestamp:new Date().toISOString()});
+  }
+  toast(`${student.avatar} ${student.name} chọn đáp án ${side}!`);
+  renderScanResults();
+}
+
+function renderScanResults() {
+  const list = document.getElementById('scanResultList');
+  document.getElementById('scanCount').textContent = scanResults.length;
+  if(!scanResults.length) {
+    list.innerHTML='<p style="color:#8B7355;font-size:14px;text-align:center">Chưa có học sinh nào trả lời... 🎯</p>';
+    return;
+  }
+  list.innerHTML = scanResults.map(r=>`
+    <div class="scan-result-item">
+      <div class="sr-avatar">${r.avatar}</div>
+      <div class="sr-info"><div class="sr-name">${r.studentName}</div><div class="sr-answer">${new Date(r.timestamp).toLocaleTimeString('vi-VN')}</div></div>
+      <div class="sr-badge ${r.answer}">${r.answer}</div>
+    </div>
+  `).reverse().join('');
+}
+
+function clearScanResults() { scanResults=[]; renderScanResults(); toast('Đã xóa tất cả kết quả','info'); }
+
+// ============================================================
+// GAME LOGIC
+// ============================================================
+function startGameSetup() { navigateTo('page-game-setup'); }
+
+function initGameSetup() {
+  const clsSelect = document.getElementById('gameClassSelect');
+  const topicsSelect = document.getElementById('gameTopicSelect');
+  const classes = DB.get('classes');
+  clsSelect.innerHTML = classes.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  if(classes.length) initGameSetupTopics(classes[0].id);
+  clsSelect.onchange = ()=> initGameSetupTopics(clsSelect.value);
+}
+
+function initGameSetupTopics(clsId) {
+  const topicsSelect = document.getElementById('gameTopicSelect');
+  const students = DB.getStudents(clsId);
+  if(!students.length) { toast('Lớp này chưa có học sinh nào!','error'); return; }
+  const allTopics = ['all', ...new Set(DB.get('questions').map(q=>q.topic).filter(Boolean))];
+  topicsSelect.innerHTML = allTopics.map(t=>`<option value="${t}">${t==='all'?'🌟 Tất cả câu hỏi':t}</option>`).join('');
+}
+
+function launchGame() {
+  const clsId = document.getElementById('gameClassSelect').value;
+  const topic = document.getElementById('gameTopicSelect').value;
+  const qCount = parseInt(document.getElementById('gameQCount').value);
+  const timerSec = parseInt(document.getElementById('gameTimer').value)||30;
+
+  const students = DB.getStudents(clsId);
+  if(!students.length) { toast('Lớp này chưa có học sinh!','error'); return; }
+  const allQuestions = DB.getQuestions(topic);
+  if(allQuestions.length < qCount) { toast(`Cần ít nhất ${qCount} câu hỏi, hiện chỉ có ${allQuestions.length}!`,'error'); return; }
+
+  const easyQs = allQuestions.filter(q=>q.difficulty==='easy').sort(()=>Math.random()-.5);
+  const medQs = allQuestions.filter(q=>q.difficulty==='medium').sort(()=>Math.random()-.5);
+  const hardQs = allQuestions.filter(q=>q.difficulty==='hard').sort(()=>Math.random()-.5);
+  const pool = [...easyQs.slice(0,5), ...medQs.slice(0,5), ...hardQs.slice(0,5)].sort(()=>Math.random()-.5).slice(0,qCount);
+
+  game = {classId:clsId, className:DB.getClass(clsId).name, students, questions:pool, currentIndex:0, scores:{}, scannedForCurrentQ:new Set(), timerSec, stage:1, startedAt:new Date().toISOString()};
+  students.forEach(s=>{ game.scores[s.id]={points:0, correct:0, answers:{}}; });
+
+  navigateTo('page-game');
+  showQuestion();
+}
+
+function showQuestion() {
+  if(!game) return;
+  const q = game.questions[game.currentIndex];
+  questionRevealed = false;
+
+  document.getElementById('gClass').textContent = game.className;
+  document.getElementById('gQNum').textContent = `${game.currentIndex+1}/${game.questions.length}`;
+  document.getElementById('gStage').textContent = game.stage;
+  document.getElementById('gQMeta').textContent = `Câu hỏi ${game.currentIndex+1} / ${game.questions.length} • ${q.difficulty==='easy'?'🟢 Dễ':q.difficulty==='medium'?'🟡 Vừa':'🔴 Khó'}`;
+  document.getElementById('gQText').textContent = q.question;
+  document.getElementById('gOptA').textContent = q.options[0];
+  document.getElementById('gOptB').textContent = q.options[1];
+  document.getElementById('gOptC').textContent = q.options[2];
+  document.getElementById('gOptD').textContent = q.options[3];
+
+  document.querySelectorAll('.answer-box').forEach(b=>{ b.className=b.className.replace(/ correct-reveal| wrong-reveal| disabled/g,''); });
+  document.getElementById('nextQBtn').disabled = true;
+  renderPlayerTrack();
+  startCountdown(q.time||game.timerSec);
+}
+
+function startCountdown(seconds) {
+  clearInterval(countdownInterval);
+  let remaining = seconds;
+  const el = document.getElementById('countdown-timer');
+  el.textContent = remaining;
+  el.className = '';
+  countdownInterval = setInterval(()=>{
+    remaining--;
+    el.textContent = remaining;
+    if(remaining<=10) el.classList.add('countdown-warning');
+    if(remaining<=0){ clearInterval(countdownInterval); revealAnswer(-1); }
+  }, 1000);
+}
+
+function revealAnswer(selectedIdx) {
+  if(questionRevealed) return;
+  questionRevealed = true;
+  clearInterval(countdownInterval);
+
+  const q = game.questions[game.currentIndex];
+  const correctIdx = q.correctAnswer;
+  const boxes = document.querySelectorAll('.answer-box');
+  boxes.forEach((box,i)=>{
+    box.classList.add('disabled');
+    if(i===correctIdx) box.classList.add('correct-reveal');
+    else if(i===selectedIdx && selectedIdx!==correctIdx) box.classList.add('wrong-reveal');
+  });
+
+  const qScanned = scanResults.filter(r=>!game.scannedForCurrentQ.has(r.studentId));
+  qScanned.forEach(r=>{
+    game.scannedForCurrentQ.add(r.studentId);
+    if(r.answer.charCodeAt(0)-65===correctIdx){
+      const timeBonus = Math.max(0, Math.round(((q.time||game.timerSec)-getElapsedSeconds())*0.5));
+      game.scores[r.studentId].points += 10 + timeBonus;
+      game.scores[r.studentId].correct++;
+    }
+    game.scores[r.studentId].answers[game.currentIndex] = r.answer;
+  });
+
+  document.getElementById('nextQBtn').disabled = false;
+  renderPlayerTrack();
+}
+
+function getElapsedSeconds() {
+  if(!game._qStart) return 0;
+  return Math.round((Date.now()-game._qStart)/1000);
+}
+
+function nextQuestion() {
+  game.currentIndex++;
+  game._qStart = Date.now();
+  if(game.currentIndex >= game.questions.length) { showResults(); return; }
+  scanResults = [];
+  renderScanResults();
+  showQuestion();
+}
+
+function renderPlayerTrack() {
+  const track = document.getElementById('playerTrack');
+  track.innerHTML = game.students.map(s=>{
+    const sc = game.scores[s.id]||{points:0, correct:0};
+    const answered = game.scannedForCurrentQ.has(s.id);
+    const cls = answered ? 'at-stage' : '';
+    return `<div class="player-chip ${cls}" title="${s.name}: ${sc.points}đ (${sc.correct}đúng)">
+      <span class="chip-emoji">${s.avatar}</span>
+      <span>${s.name.substring(0,6)}</span>
+      <span style="color:var(--yellow);font-weight:800">${sc.points}đ</span>
+    </div>`;
+  }).join('');
+}
+
+function endGame() { clearInterval(countdownInterval); showResults(); }
+
+function showResults() {
+  clearInterval(countdownInterval);
+  game._endTime = new Date().toISOString();
+  const results = DB.get('results');
+  results.push({...game});
+  DB.set('results', results);
+  navigateTo('page-results');
+  renderPodium();
+  launchConfetti();
+}
+
+function renderPodium() {
+  const sorted = game.students.map(s=>({...s, points:game.scores[s.id]?.points||0, correct:game.scores[s.id]?.correct||0}))
+    .sort((a,b)=>b.points-a.points||b.correct-a.correct);
+  const top3 = sorted.slice(0,3);
+  const podium = document.getElementById('podium3d');
+  const order = [top3[1], top3[0], top3[2]].filter(Boolean);
+  const medals = ['🥈','🥇','🥉'];
+  podium.innerHTML = order.map((s,i)=>`
+    <div class="podium-step ${['second','first','third'][i]}">
+      <div class="podium-emoji">${s.avatar}</div>
+      <div>${medals[i]}</div>
+      <div style="font-size:13px;word-break:break-word">${s.name}</div>
+      <div style="font-size:12px;opacity:.8">${s.points}đ</div>
+    </div>
+  `).join('');
+
+  const table = document.getElementById('leaderboardTable');
+  table.innerHTML = `<thead><tr><th>#</th><th>Học sinh</th><th>Đúng</th><th>Điểm</th></tr></thead>
+    <tbody>${sorted.map((s,i)=>`<tr>
+      <td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.'}</td>
+      <td>${s.avatar} ${s.name}</td>
+      <td>${s.correct}/${game.questions.length}</td>
+      <td><strong>${s.points}</strong> điểm</td>
+    </tr>`).join('')}</tbody>`;
+}
+
+// ============================================================
+// CONFETTI
+// ============================================================
+function launchConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  canvas.classList.remove('hidden');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = [], colors = ['#FF6B9D','#4ECDC4','#FFE66D','#95E1A2','#A78BFA','#FB923C','#7DD3FC','#F87171'];
+  for(let i=0;i<180;i++) pieces.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height-canvas.height, w:Math.random()*12+6, h:Math.random()*8+4, color:colors[Math.floor(Math.random()*colors.length)], vy:Math.random()*4+2, vx:Math.random()*2-1, rot:Math.random()*360, rv:Math.random()*6-3});
+  let frame = 0;
+  function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      p.y+=p.vy; p.x+=p.vx; p.rot+=p.rv;
+      if(p.y>canvas.height) p.y=-20;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+    });
+    frame++;
+    if(frame<350) requestAnimationFrame(animate);
+    else canvas.classList.add('hidden');
+  }
+  animate();
+}
+
+// ============================================================
+// HISTORY
+// ============================================================
+function renderHistoryPreview() {
+  const results = DB.get('results');
+  const container = document.getElementById('historyPreview');
+  if(!results.length) {
+    container.innerHTML='<p style="color:#8B7355;font-size:14px">Chưa có lịch sử trò chơi nào. Hãy bắt đầu trò chơi đầu tiên! 🎮</p>';
+    return;
+  }
+  container.innerHTML = results.slice(-10).reverse().map(r=>`
+    <div class="history-row">
+      <span class="hr-date">📅 ${new Date(r.startedAt).toLocaleDateString('vi-VN')}</span>
+      <span class="hr-class">${r.className}</span>
+      <span class="hr-topic">${r.questions.length} câu hỏi</span>
+      <span class="hr-score">${r.students.length} HS</span>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// DEMO DATA
+// ============================================================
+function seedDemoData() {
+  if(DB.get('classes').length>0) return;
+  const classes = [{id:'cls_1',name:'Lớp 3A',createdAt:new Date().toISOString()},{id:'cls_2',name:'Lớp 3B',createdAt:new Date().toISOString()}];
+  DB.set('classes', classes);
+
+  const stuNames1 = ['Nguyễn An','Trần Bình','Lê Cường','Phạm Dung','Hoàng Erd','Đỗ Phúc','Giang Hoa','Hoàng Khang','Trịnh Linh','Đặng Mai'];
+  const stuNames2 = ['Bùi Nam','Ngô Owen','Hồ Phương','Lưu Quang','Remi Sơn','Tăng Thái','Uyên Vy','Viết Wild','Xuân Yến','Young Trương'];
+  const students = [];
+  stuNames1.forEach((n,i)=>students.push({id:'stu_1_'+i,name:n,code:String(i+1).padStart(2,'0'),classId:'cls_1',avatar:AVATARS[i],createdAt:new Date().toISOString()}));
+  stuNames2.forEach((n,i)=>students.push({id:'stu_2_'+i,name:n,code:String(i+1).padStart(2,'0'),classId:'cls_2',avatar:AVATARS[i+10],createdAt:new Date().toISOString()}));
+  DB.set('students', students);
+
+  const questions = [
+    {id:1,question:'5 + 3 = ?',options:['7','8','9','6'],correctAnswer:1,difficulty:'easy',topic:'Phép cộng',time:30},
+    {id:2,question:'12 - 7 = ?',options:['4','6','5','3'],correctAnswer:2,difficulty:'easy',topic:'Phép trừ',time:30},
+    {id:3,question:'3 × 4 = ?',options:['10','14','7','12'],correctAnswer:3,difficulty:'easy',topic:'Phép nhân',time:30},
+    {id:4,question:'20 : 4 = ?',options:['4','6','5','8'],correctAnswer:2,difficulty:'easy',topic:'Phép chia',time:30},
+    {id:5,question:'Số nào lớn nhất?',options:['29','31','27','30'],correctAnswer:1,difficulty:'easy',topic:'So sánh số',time:30},
+    {id:6,question:'Từ nào viết đúng chính tả?',options:['chĩnh','chĩnh','chiếc','chhiếc'],correctAnswer:2,difficulty:'easy',topic:'Chính tả',time:30},
+    {id:7,question:'\"Mặt trời\" thuộc từ loại gì?',options:['Động từ','Tính từ','Danh từ','Giới từ'],correctAnswer:2,difficulty:'easy',topic:'Từ loại',time:30},
+    {id:8,question:'Diện tích hình vuông cạnh 5cm là?',options:['20cm²','25cm²','10cm²','15cm²'],correctAnswer:1,difficulty:'medium',topic:'Hình học',time:30},
+    {id:9,question:'Tác giả truyện \"Gấu con đi học\" là ai?',options:['Nguyễn Ninh','Tô Hoài','Vũ Tú Nam','Đoàn Giỏi'],correctAnswer:2,difficulty:'medium',topic:'Văn học',time:30},
+    {id:10,question:'Nước ta có bao nhiêu mùa?',options:['2','3','4','5'],correctAnswer:2,difficulty:'medium',topic:'Khoa học',time:30},
+    {id:11,question:'Hồ Gươm nằm ở thành phố nào?',options:['Hà Nội','TP.HCM','Đà Nẵng','Hải Phòng'],correctAnswer:0,difficulty:'medium',topic:'Lịch sử',time:30},
+    {id:12,question:'Giá trị biểu thức: 25 + 15 × 2 = ?',options:['80','55','70','40'],correctAnswer:1,difficulty:'hard',topic:'Tính giá trị',time:30},
+    {id:13,question:'Ai là vị vua đầu tiên của nước Việt Nam độc lập?',options:['Lý Thái Tổ','Bình Định Vương','Hưng Đạo Vương','Trần Hưng Đạo'],correctAnswer:1,difficulty:'hard',topic:'Lịch sử',time:30},
+    {id:14,question:'Nguyên nhân nào gây ra hiện tượng ngày và đêm?',options:['Trái Đất tự quay','Trái Đất quay quanh Mặt Trời','Mặt Trăng che khuất','Do gió sao'],correctAnswer:0,difficulty:'hard',topic:'Khoa học',time:30},
+    {id:15,question:'Phân số nào bằng 1/2?',options:['2/5','3/6','4/7','5/9'],correctAnswer:1,difficulty:'hard',topic:'Phân số',time:30},
+    {id:16,question:'Con gì có bốn chân nhưng không đi được?',options:['Con mèo','Chiếc bàn','Con trâu','Con gà'],correctAnswer:1,difficulty:'easy',topic:'Câu đố',time:25},
+    {id:17,question:'Thủ đô của Việt Nam là gì?',options:['Đà Nẵng','Hải Phòng','Hà Nội','TP.HCM'],correctAnswer:2,difficulty:'easy',topic:'Địa lý',time:30},
+    {id:18,question:'7 × 8 = ?',options:['54','58','56','63'],correctAnswer:2,difficulty:'medium',topic:'Bảng nhân',time:25},
+    {id:19,question:'Chất lỏng không màu, không mùi là gì?',options:['Dầu','Nước','Sữa','Cồn'],correctAnswer:1,difficulty:'easy',topic:'Khoa học',time:25},
+    {id:20,question:'Bác Hồ sinh ngày bao nhiêu?',options:['19/5','2/9','3/2','1/1'],correctAnswer:0,difficulty:'medium',topic:'Lịch sử',time:30},
+  ];
+  questions.forEach(q=>q.id+=Date.now());
+  DB.set('questions', questions);
+}
+
+seedDemoData();
+renderHistoryPreview();
+</script>
+</body>
+</html>
